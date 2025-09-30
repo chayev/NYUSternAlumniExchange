@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>NYU Stern Alumni Exchange — Sign Up</title>
+  <meta name="description" content="Request your invite for the NYU Stern Alumni Exchange (Nov 6–12, NYC). Final details will be shared privately with invitees."/>
+  <meta name="theme-color" content="#57068C"/>
+
+  <!-- Open Graph (optional preview) -->
+  <meta property="og:title" content="NYU Stern Alumni Exchange — Sign Up"/>
+  <meta property="og:description" content="Request your invite for the NYU Stern Alumni Exchange (Nov 6–12, NYC)."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="https://dummyimage.com/1200x630/57068c/ffffff&text=NYU+Stern+Alumni+Exchange"/>
+  <meta property="og:image:alt" content="NYU Stern Alumni Exchange banner"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+
+  <!--
+    HOW TO CUSTOMIZE
+    1) Replace FORMSPREE_ENDPOINT in the <script> with your actual endpoint (Formspree dashboard).
+    2) Replace the logo <img> src with an official asset you have rights to use.
+    3) Adjust colors in :root CSS variables.
+  -->
+
+  <style>
+    :root{
+      --violet:#57068C; /* NYU Violet */
+      --violet-2:#7b2cbf;
+      --ink:#0f0f14;
+      --bg:#0b0b10;
+      --card:#11111a;
+      --muted:#b7b7cc;
+      --border:rgba(255,255,255,0.12);
+      --success:#13a10e;
+      --danger:#e5484d;
+      --focus:#b388ff;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; color:#f7f7fb; background:
+        radial-gradient(1200px 800px at 20% -10%, #6722b5 0%, rgba(103,34,181,0) 50%),
+        radial-gradient(800px 600px at 110% 0%, #2a1b5f 0%, rgba(42,27,95,0) 55%),
+        linear-gradient(180deg, #0a0613, #0b0b10);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      min-height:100vh;
+    }
+    .container{width:min(980px,92vw); margin-inline:auto;}
+
+    /* Header */
+    header{position:sticky; top:0; z-index:50; backdrop-filter:saturate(160%) blur(10px); background:rgba(10,6,19,0.6); border-bottom:1px solid var(--border)}
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:12px 0}
+    .brand{display:flex; gap:10px; align-items:center; text-decoration:none; color:inherit}
+    .brand img{height:34px}
+    .brand .title{font-weight:800; letter-spacing:.2px; font-size:15px}
+    .links{display:flex; gap:14px}
+    .links a{color:#e7def7; text-decoration:none; font-weight:700; padding:6px 10px; border-radius:10px}
+    .links a:hover{background:rgba(255,255,255,0.06)}
+    .links a:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
+
+    /* Hero */
+    .hero{display:grid; place-items:center; padding: clamp(28px, 7vw, 90px) 0 24px}
+    .hero-card{position:relative; border:1px solid var(--border); background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02)); border-radius:24px; padding: clamp(16px,3vw,28px); box-shadow: 0 30px 80px rgba(0,0,0,.35)}
+    .tag{display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:900; text-transform:uppercase; letter-spacing:.14em; color:#d8c7f6}
+    .spark{width:8px; height:8px; background:linear-gradient(45deg, #fff, #b388ff); border-radius:50%; box-shadow:0 0 24px #b388ff}
+    h1{font-size: clamp(28px, 6vw, 52px); line-height:1.05; margin: 6px 0 8px}
+    .subtitle{color:#d7d7e9; max-width: 60ch; font-size: clamp(15px, 2.5vw, 18px)}
+    .cta-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:16px}
+    .btn{appearance:none; border:0; padding:12px 16px; border-radius:14px; font-weight:800; cursor:pointer; transition:transform .12s ease, box-shadow .12s ease, background .12s ease}
+    .btn-primary{background:linear-gradient(90deg, var(--violet), var(--violet-2)); color:#fff}
+    .btn-primary:hover{transform:translateY(-1px); box-shadow:0 10px 22px rgba(123,44,191,.35)}
+    .btn-ghost{background:rgba(255,255,255,0.06); color:#fff}
+    .btn-ghost:hover{transform:translateY(-1px)}
+    .btn[disabled]{opacity:.55; cursor:not-allowed; filter:grayscale(10%)}
+
+    /* Stepper */
+    .stepper{margin-top:18px; display:flex; gap:10px; align-items:center}
+    .dot{width:8px; height:8px; border-radius:50%; background:#6f6f87; opacity:.6}
+    .dot.active{background:#fff; opacity:1; box-shadow:0 0 0 3px rgba(179,136,255,.25)}
+
+    /* Grid */
+    .grid{display:grid; gap:18px}
+    @media(min-width:860px){ .grid{grid-template-columns: 1.05fr .95fr;} }
+
+    /* Cards */
+    .card{border:1px solid var(--border); background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02)); border-radius:20px; padding:18px}
+    .card h3{margin:0 0 8px; font-size:18px}
+    .muted{color:var(--muted)}
+
+    /* Form */
+    form{display:grid; gap:12px}
+    label{font-weight:800; font-size:13px}
+    input[type="text"], input[type="email"], select, textarea{
+      width:100%; padding:12px 14px; border-radius:12px; background:#0e0e16; border:1px solid #2a2a3a; color:#fff; font:inherit
+    }
+    textarea{min-height:110px; resize:vertical}
+    .row{display:grid; gap:12px}
+    @media(min-width:700px){ .row.two{grid-template-columns:1fr 1fr} }
+    .checks{display:flex; flex-wrap:wrap; gap:10px}
+    .chip{display:inline-flex; align-items:center; gap:8px; border-radius:999px; padding:8px 10px; border:1px solid #353549; background:#131322; cursor:pointer; user-select:none}
+    .chip input{accent-color:var(--violet)}
+    .error{color:var(--danger); font-size:12px; display:none}
+    .help{color:#a7a7bb; font-size:12px}
+    .progress{height:6px; background:#1e1e2c; border-radius:999px; overflow:hidden}
+    .progress > i{display:block; height:100%; width:0%; background:linear-gradient(90deg, var(--violet), var(--violet-2))}
+
+    /* Success */
+    .success{border-left:4px solid var(--success)}
+    .hidden{display:none !important}
+
+    /* Footer */
+    footer{border-top:1px solid var(--border); padding:30px 0 50px; color:#b7b7cc; font-size:14px}
+    footer a{color:#e9dcff; text-decoration:none; font-weight:800}
+    footer a:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
+
+    /* Focus */
+    .focusable:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
+
+    /* Requirements checklist */
+    #req li{opacity:.65}
+    #req li.ok{opacity:1}
+    #req li.ok::before{content:"✓ "; font-weight:900}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <!-- Replace with an official logo you have rights to use -->
+        <img src="stern_color_rgb.png" alt="NYU Stern logo placeholder"/>
+        <span class="title">NYU Stern Alumni Exchange</span>
+      </a>
+      <nav class="links" aria-label="Primary">
+        <a href="#about" class="focusable">About</a>
+        <a href="#signup" class="focusable">Sign Up</a>
+        <a href="#faq" class="focusable">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <div class="tag"><span class="spark"></span> Alumni-only window: Nov 6–12</div>
+        <h1>NYU Stern Alumni Exchange</h1>
+        <p class="subtitle">A private, high-signal gathering for Stern alumni and select students. RSVP to receive the final date, venue, and format for the week of <strong>Nov 6–12</strong> in NYC.</p>
+        <div class="cta-row">
+          <a href="#signup" class="btn btn-primary">Request Invite</a>
+          <button type="button" class="btn btn-ghost" id="copy-blurb">Copy Event Blurb</button>
+        </div>
+        <div class="stepper" aria-hidden="true">
+          <span class="dot active"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="grid">
+      <div class="card">
+        <h3>What to expect</h3>
+        <ul>
+          <li>Curated conversations and intros across functions and classes.</li>
+          <li>Mix of networking, mini-panels, and small-group breakouts.</li>
+          <li>Final details shared with confirmed invitees.</li>
+        </ul>
+        <p class="muted">We’re coordinating with campus groups (e.g., Marketing Society, Entrepreneurial Exchange Group, Net Impact Society, International Business Association, Business Analytics Club) to maximize value.</p>
+      </div>
+      <div class="card">
+        <h3>Private RSVP</h3>
+        <p class="muted">We keep this light: confirm who you are, your interests, and preferred dates. You’ll get a private update email when the schedule locks.</p>
+        <div class="chip" title="No spam"><strong>No spam</strong> • No public list • Opt-out anytime</div>
+      </div>
+    </section>
+
+    <section id="signup" class="grid" aria-label="Sign up form">
+      <div class="card" id="form-card">
+        <h3>Request Your Invite</h3>
+        <div class="progress" aria-hidden="true"><i id="progressbar"></i></div>
+
+        <!-- Optional invite-code gate (fast-track) -->
+        <details class="card" style="margin:14px 0;" id="gate">
+          <summary><strong>Have an invite code?</strong> (optional)</summary>
+          <div class="row" style="grid-template-columns:1fr auto; align-items:center">
+            <input id="code" class="focusable" type="text" inputmode="latin" placeholder="ENTER-CODE" maxlength="12" aria-describedby="code-help"/>
+            <button type="button" id="code-apply" class="btn btn-ghost">Apply</button>
+          </div>
+          <div id="code-help" class="help">Codes unlock fast-track review. You can still request an invite without one.</div>
+        </details>
+
+        <form id="form" novalidate>
+          <div class="row two">
+            <div>
+              <label for="name">Full Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="err-name"/>
+              <div id="err-name" class="error">Please enter your name.</div>
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="err-email"/>
+              <div id="err-email" class="error">Please enter a valid email.</div>
+            </div>
+          </div>
+
+          <div class="row two">
+            <div>
+              <label for="aff">Affiliation</label>
+              <select id="aff" name="aff" required aria-describedby="err-aff">
+                <option value="" disabled selected>Select…</option>
+                <option>Alumni</option>
+                <option>Student</option>
+                <option>Faculty/Staff</option>
+                <option>Friend of NYU</option>
+              </select>
+              <div id="err-aff" class="error">Please choose your affiliation.</div>
+            </div>
+            <div>
+              <label for="year">Graduation Year <span class="help">(optional)</span></label>
+              <input id="year" name="year" type="text" inputmode="numeric" pattern="^\d{4}$" placeholder="YYYY" aria-describedby="err-year"/>
+              <div id="err-year" class="error">Use a 4-digit year (e.g., 2013).</div>
+            </div>
+          </div>
+
+          <label>Areas of Interest <span class="help">(choose all that apply)</span></label>
+          <div class="checks" role="group" aria-describedby="err-int">
+            <label class="chip"><input type="checkbox" name="ints" value="Marketing"/> Marketing</label>
+            <label class="chip"><input type="checkbox" name="ints" value="Entrepreneurship"/> Entrepreneurship</label>
+            <label class="chip"><input type="checkbox" name="ints" value="Impact"/> Impact</label>
+            <label class="chip"><input type="checkbox" name="ints" value="International Business"/> International Business</label>
+            <label class="chip"><input type="checkbox" name="ints" value="Business Analytics"/> Business Analytics</label>
+          </div>
+          <div id="err-int" class="error">Select at least one area of interest.</div>
+
+          <label>Preferred Date(s) <span class="help">(Nov 6–12)</span></label>
+          <div class="checks" role="group" aria-describedby="err-dates">
+            <label class="chip"><input type="checkbox" name="dates" value="Nov 6"/> Nov 6</label>
+            <label class="chip"><input type="checkbox" name="dates" value="Nov 7"/> Nov 7</label>
+            <label class="chip"><input type="checkbox" name="dates" value="Nov 8"/> Nov 8</label>
+            <label class="chip"><input type="checkbox" name="dates" value="Nov 9"/> Nov 9</label>
+            <label class="chip"><input type="checkbox" name="dates" value="Nov 10"/> Nov 10</label>
+            <label class="chip"><input type="checkbox" name="dates" value="Nov 11"/> Nov 11</label>
+            <label class="chip"><input type="checkbox" name="dates" value="Nov 12"/> Nov 12</label>
+          </div>
+          <div id="err-dates" class="error">Pick at least one date.</div>
+
+          <label for="note">What would make this valuable for you? <span class="help">(optional)</span></label>
+          <textarea id="note" name="note" placeholder="Topics, intros, roles you want to meet…"></textarea>
+
+          <label class="chip"><input id="consent" type="checkbox" required aria-describedby="err-consent"/> I agree to receive event updates by email.</label>
+          <div id="err-consent" class="error">Please provide consent so we can contact you.</div>
+
+          <!-- Live requirements checklist -->
+          <div class="help" id="reqlist" aria-live="polite" style="margin-top:6px">
+            <strong>To enable the button, complete:</strong>
+            <ul id="req" style="list-style:none; padding-left:0; display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:8px 0 0">
+              <li id="req-name">▪ Name</li>
+              <li id="req-email">▪ Email</li>
+              <li id="req-aff">▪ Affiliation</li>
+              <li id="req-ints">▪ ≥ 1 Interest</li>
+              <li id="req-dates">▪ ≥ 1 Date</li>
+              <li id="req-consent">▪ Consent</li>
+            </ul>
+          </div>
+
+          <div class="cta-row">
+            <button id="submit" class="btn btn-primary" type="submit" disabled>Request Invite</button>
+            <button type="reset" class="btn btn-ghost">Reset</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card success hidden" id="done" role="status" aria-live="polite">
+        <h3>Request Received ✅</h3>
+        <p class="muted">Thanks for your interest in the NYU Stern Alumni Exchange. We’ll be in touch with the private details as soon as the schedule locks.</p>
+        <div class="cta-row">
+          <button class="btn btn-ghost" id="dl">Download My Invite Request (JSON)</button>
+          <a class="btn btn-primary" id="mailto" href="#" target="_blank" rel="noopener">Email My Request</a>
+          <button class="btn btn-ghost" id="edit">Edit</button>
+        </div>
+        <details style="margin-top:10px">
+          <summary><strong>My submission</strong></summary>
+          <pre id="preview" class="muted" style="white-space:pre-wrap"></pre>
+        </details>
+      </div>
+    </section>
+
+    <section id="faq" class="grid" style="margin-top:10px">
+      <div class="card">
+        <h3>FAQ</h3>
+        <details open><summary><strong>Is the date/time final?</strong></summary><p>We’re targeting the week of Nov 6–12. Final date/time will be emailed privately to accepted RSVPs.</p></details>
+        <details><summary><strong>Where will it be?</strong></summary><p>NYC. Venue details are shared with invitees only.</p></details>
+        <details><summary><strong>How do I know I’m in?</strong></summary><p>You’ll get a confirmation email with next steps. You control your data — it’s stored in your browser unless you email it.</p></details>
+      </div>
+      <div class="card">
+        <h3>Privacy</h3>
+        <p class="muted">This page uses no external libraries or trackers. Submissions save to <code>localStorage</code> in your browser and can be downloaded as JSON.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>Note:</strong> Alumni-led initiative; not an official NYU event.</p>
+      <p>Questions? <a href="mailto:mi631@stern.nyu.edu?subject=NYU%20Stern%20Alumni%20Exchange%20Question">Email the organizers</a>.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      'use strict';
+      // === CONFIG ===
+      const CONTACT_EMAIL = 'mi631@stern.nyu.edu';
+      // Replace with your Formspree endpoint (e.g., https://formspree.io/f/abcdwxyz)
+      const FORMSPREE_ENDPOINT = 'https://formspree.io/f/manpoqje';
+
+      const $ = (s, r=document)=>r.querySelector(s);
+      const $$ = (s, r=document)=>Array.from(r.querySelectorAll(s));
+
+      const form = $('#form');
+      const submitBtn = $('#submit');
+      const done = $('#done');
+      const preview = $('#preview');
+      const dl = $('#dl');
+      const mailto = $('#mailto');
+      const progress = $('#progressbar');
+      const stepDots = $$('.dot');
+      const formCard = $('#form-card');
+
+      const STORAGE = 'stern-alumni-exchange-signup-v3';
+
+      // Invite code (optional fast track)
+      $('#code-apply').addEventListener('click',()=>{
+        const val = ($('#code').value || '').trim().toUpperCase();
+        if(!val) return;
+        localStorage.setItem('stern-fast-track', val);
+        $('#gate').open = false;
+        toast('Invite code applied');
+      });
+
+      // Copy blurb
+      $('#copy-blurb').addEventListener('click', async ()=>{
+        const text='NYU Stern Alumni Exchange — private alumni & select student gathering. Window: Nov 6–12 (NYC). Request invite: '+location.href;
+        try{ await navigator.clipboard.writeText(text); toast('Blurb copied'); }catch{ alert('Copy failed.'); }
+      });
+
+      // Validation
+      function validEmail(v){ return /.+@.+\..+/.test(v); }
+
+      function validate(){
+        let ok = true;
+        const nameEl = $('#name');
+        const emailEl = $('#email');
+        const affEl = $('#aff');
+        const yearEl = $('#year');
+        const consentEl = $('#consent');
+
+        const nameOk = !!nameEl.value.trim();
+        const emailOk = validEmail(emailEl.value.trim());
+        const affOk = !!affEl.value;
+        const yearOk = yearEl.value.trim()==='' || /^\d{4}$/.test(yearEl.value.trim());
+        const intsOk = $$('input[name="ints"]:checked').length>0;
+        const datesOk = $$('input[name="dates"]:checked').length>0;
+        const consentOk = consentEl.checked;
+
+        $('#err-name').style.display = nameOk ? 'none' : 'block';
+        $('#err-email').style.display = emailOk ? 'none' : 'block';
+        $('#err-aff').style.display = affOk ? 'none' : 'block';
+        $('#err-year').style.display = yearOk ? 'none' : 'block';
+        $('#err-int').style.display = intsOk ? 'none' : 'block';
+        $('#err-dates').style.display = datesOk ? 'none' : 'block';
+        $('#err-consent').style.display = consentOk ? 'none' : 'block';
+
+        ok = nameOk && emailOk && affOk && yearOk && intsOk && datesOk && consentOk;
+
+        submitBtn.disabled = !ok;
+        setProgress({nameOk,emailOk,affOk,intsOk,datesOk,consentOk});
+        return ok;
+      }
+
+      function setProgress(state){
+        const total = 6;
+        let count = 0;
+        count += state.nameOk + state.emailOk + state.affOk + state.intsOk + state.datesOk + state.consentOk;
+        const pct = (count/total)*100;
+        progress.style.width = pct+'%';
+        stepDots.forEach((d,i)=> d.classList.toggle('active', (i*33) < pct));
+        // checklist
+        $('#req-name').classList.toggle('ok', state.nameOk);
+        $('#req-email').classList.toggle('ok', state.emailOk);
+        $('#req-aff').classList.toggle('ok', state.affOk);
+        $('#req-ints').classList.toggle('ok', state.intsOk);
+        $('#req-dates').classList.toggle('ok', state.datesOk);
+        $('#req-consent').classList.toggle('ok', state.consentOk);
+      }
+
+      ['input','change','keyup'].forEach(ev=> form.addEventListener(ev, validate));
+      // extra listeners for checkbox groups to ensure updates
+      $$('.checks input').forEach(cb => cb.addEventListener('click', validate));
+      $('#aff').addEventListener('change', validate);
+      $('#consent').addEventListener('change', validate);
+      validate();
+
+      // Load saved
+      const saved = localStorage.getItem(STORAGE);
+      if(saved){
+        try{ fill(JSON.parse(saved)); showDone(JSON.parse(saved)); }catch{}
+      }
+
+      form.addEventListener('submit', async (e)=>{
+        e.preventDefault();
+        if(submitBtn.disabled && !validate()){
+          toast('Please complete the highlighted fields.');
+          return;
+        }
+        if(!validate()) return;
+
+        const data = collect();
+        const prev = submitBtn.textContent;
+        submitBtn.textContent = 'Sending…';
+        submitBtn.disabled = true;
+
+        let sent = false;
+        try{
+          const res = await fetch(FORMSPREE_ENDPOINT, {
+            method:'POST',
+            headers:{ 'Content-Type':'application/json', 'Accept':'application/json' },
+            body: JSON.stringify({
+              _subject:'NYU Stern Alumni Exchange — Invite Request',
+              _replyto: data.email,
+              to: CONTACT_EMAIL,
+              ...data
+            })
+          });
+          sent = res.ok;
+        }catch(_){ /* network error: fallback via mailto still available */ }
+
+        localStorage.setItem(STORAGE, JSON.stringify(data));
+        showDone(data);
+        confetti();
+        toast(sent ? 'Request sent. Check your email for confirmation.' : 'Couldn’t reach server — you can also use “Email My Request”.');
+        submitBtn.textContent = prev;
+      });
+
+      $('#edit').addEventListener('click',()=>{
+        done.classList.add('hidden');
+        formCard.classList.remove('hidden');
+        const data = JSON.parse(localStorage.getItem(STORAGE)||'{}');
+        fill(data); validate();
+        window.scrollTo({top: formCard.offsetTop-80, behavior:'smooth'});
+      });
+
+      dl.addEventListener('click', ()=>{
+        const data = localStorage.getItem(STORAGE);
+        if(!data) return alert('No saved submission.');
+        const blob = new Blob([data], {type:'application/json'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href=url; a.download='stern-alumni-exchange-invite.json'; a.click();
+        setTimeout(()=>URL.revokeObjectURL(url),500);
+      });
+
+      function collect(){
+        const ints = $$('input[name="ints"]:checked').map(x=>x.value);
+        const dates = $$('input[name="dates"]:checked').map(x=>x.value);
+        const fast = localStorage.getItem('stern-fast-track') || undefined;
+        return {
+          name: $('#name').value.trim(),
+          email: $('#email').value.trim(),
+          affiliation: $('#aff').value,
+          gradYear: $('#year').value.trim(),
+          interests: ints,
+          dates,
+          note: $('#note').value.trim(),
+          consent: $('#consent').checked,
+          fastTrack: fast,
+          ts: new Date().toISOString()
+        };
+      }
+
+      function fill(d){
+        if(!d) return;
+        $('#name').value = d.name||'';
+        $('#email').value = d.email||'';
+        $('#aff').value = d.affiliation||'';
+        $('#year').value = d.gradYear||'';
+        $$('.checks input[name="ints"]').forEach(cb=> cb.checked = (d.interests||[]).includes(cb.value));
+        $$('.checks input[name="dates"]').forEach(cb=> cb.checked = (d.dates||[]).includes(cb.value));
+        $('#note').value = d.note||'';
+        $('#consent').checked = !!d.consent;
+        validate();
+      }
+
+      function showDone(data){
+        preview.textContent = JSON.stringify(data, null, 2);
+        mailto.href = buildMailto(data);
+        formCard.classList.add('hidden');
+        done.classList.remove('hidden');
+        window.scrollTo({top: done.offsetTop-80, behavior:'smooth'});
+      }
+
+      function buildMailto(d){
+        const subject = encodeURIComponent('NYU Stern Alumni Exchange — Invite Request');
+        const lines = [
+          `Name: ${d.name}`,
+          `Email: ${d.email}`,
+          `Affiliation: ${d.affiliation}`,
+          `Graduation Year: ${d.gradYear||'(n/a)'}`,
+          `Interests: ${(d.interests||[]).join(', ')||'(none)'}`,
+          `Preferred Dates: ${(d.dates||[]).join(', ')||'(none)'}`,
+          `Invite Code: ${d.fastTrack||'(none)'}`,
+          `Note: ${d.note||'(none)'}\n`,
+          '— Sent from the NYU Stern Alumni Exchange sign-up page'
+        ].join('\n');
+        return `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${encodeURIComponent(lines)}`;
+      }
+
+      // Tiny toast
+      function toast(msg){
+        const t = document.createElement('div');
+        t.textContent = msg;
+        t.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:#1b1330;color:#fff;padding:10px 14px;border-radius:12px;border:1px solid #3b2a6a;box-shadow:0 10px 22px rgba(0,0,0,.35);z-index:99;font-weight:800';
+        document.body.appendChild(t);
+        setTimeout(()=>{t.style.opacity='0'; t.style.transition='opacity .3s';},1500);
+        setTimeout(()=>t.remove(),1900);
+      }
+
+      // Confetti (no libs)
+      function confetti(){
+        const N=120; const box=document.createElement('div');
+        box.style.cssText='position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9999';
+        for(let i=0;i<N;i++){
+          const p=document.createElement('i');
+          const size=4+Math.random()*6;
+          p.style.cssText=`position:absolute;left:${Math.random()*100}%;top:-10px;width:${size}px;height:${size}px;background:hsla(${260+Math.random()*80},90%,70%,.95);transform:translate3d(0,0,0);border-radius:1px`;
+          box.appendChild(p);
+          const dx=(-40+Math.random()*80);
+          const dur= 1200+Math.random()*1400;
+          setTimeout(()=>{
+            p.animate([
+              { transform:`translate(${dx}px, -10px) rotate(0deg)`, opacity:1 },
+              { transform:`translate(${dx*1.5}px, 100vh) rotate(${720*Math.random()}deg)`, opacity:0.9 }
+            ],{ duration:dur, easing:'cubic-bezier(.2,.6,.2,1)', fill:'forwards' });
+          }, i*4);
+        }
+        document.body.appendChild(box);
+        setTimeout(()=>box.remove(), 2200);
+      }
+    })();
+  </script>
+</body>
+</html>
